@@ -22,7 +22,7 @@ import { promisify } from 'node:util'
 export const name = 'handoff'
 
 /** Services required before the routes can be mounted. */
-export const inject = ['webServer', 'connection']
+export const inject = ['webServer', 'connection', 'connection.authentication']
 
 const ROUTE = '/api/handoff'
 const EXPORT_DIR = '.dsh-handoff'
@@ -150,6 +150,7 @@ export function apply(ctx) {
       () => ctx.webServer.register({
         kind: 'exact',
         path: `${ROUTE}.${name}`,
+        auth: 'anonymous',
         handler: async (req, res) => {
           const rejection = admitted(req)
           if (rejection !== null) return reject(res, rejection)

@@ -10,7 +10,7 @@ Hand the session you are in to another agent client: export it as **one structur
   <a href="https://github.com/kjx-talesofai/dsh-plugin-handoff/releases"><img src="https://img.shields.io/github/v/release/kjx-talesofai/dsh-plugin-handoff?label=release&style=flat-square&color=blue" alt="release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/kjx-talesofai/dsh-plugin-handoff?label=license&style=flat-square&color=green" alt="license"></a>
   <a href="https://github.com/kjx-talesofai/dsh-plugin-handoff/actions/workflows/ci.yml"><img src="https://github.com/kjx-talesofai/dsh-plugin-handoff/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"></a>
-  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.2.0--rc.1-blueviolet?style=flat-square" alt="DSH >= 0.2.0-rc.1">
+  <img src="https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-blueviolet?style=flat-square" alt="DSH >= 0.3.0-rc.2">
 </p>
 
 > dsh-plugin-handoff — 把当前 DSH 会话导出成一个 Markdown 文件，并复制一段可直接粘贴的 prompt
@@ -37,13 +37,18 @@ Hand the session you are in to another agent client: export it as **one structur
 
 ```bash
 # from GitHub (tagged release)
-dsh plugin --profile <profile> add github:kjx-talesofai/dsh-plugin-handoff#v0.1.0
+dsh plugin --profile <profile> add github:kjx-talesofai/dsh-plugin-handoff#v0.2.0
 
 # or from a local checkout
 dsh plugin --profile <profile> add link:/path/to/dsh-plugin-handoff
 ```
 
 Enable it in **Plugins** afterwards. The browser half is injected at page load, so reload the window once after installing.
+
+**DSH version:** 0.2.0 requires `^0.3.0-rc.2` through `engines.dsh`; DSH 0.2.x
+refuses it with `incompatible-version`. Re-verified on **DSH 0.3.0-rc.2** in a
+real Web profile: the Host routes answer behind the new route admission, the
+client half mounts, and the header control's slot still registers.
 
 ## Use
 
